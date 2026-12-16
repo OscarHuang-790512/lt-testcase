@@ -314,7 +314,7 @@ const call=async(fn,...a)=>{
   let last;
   for(const u of urls){
     if(!/\/exec$/.test(u))continue;
-    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),45000);
     try{
       const r=await (w?fetch(u,{method:"POST",credentials:"omit",signal:ac.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args:a})})
         :fetch(u+"?action="+encodeURIComponent(fn)+"&args="+encodeURIComponent(JSON.stringify(a)),{credentials:"omit",signal:ac.signal}));
@@ -462,7 +462,7 @@ renderNav();show("cases");render();go();
  try{
   db=window.gasDb;
   if(!db){clearTimeout(timer);note("此檢視無法讀寫測試紀錄（未登入或不支援），案例內容照常顯示");return}
-  db.collection("runs").onSnapshot(s=>{clearTimeout(timer);note("");apply(s.docs)},e=>{clearTimeout(timer);note("讀取測試紀錄失敗："+(e&&e.message||""))});
+  db.collection("runs").onSnapshot(s=>{clearTimeout(timer);apply(s.docs);note("已載入 "+s.docs.length+" 筆測試紀錄（兩側合計）")},e=>{clearTimeout(timer);note("讀取測試紀錄失敗："+(e&&e.message||""))});
  }catch(e){clearTimeout(timer);note("此檢視無法讀寫測試紀錄，案例內容照常顯示")}
 })();
 }
